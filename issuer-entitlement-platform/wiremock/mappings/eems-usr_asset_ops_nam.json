@@ -1,0 +1,52 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/v1/entitlements/usr_asset_ops_nam"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "schemaVersion": "1.0",
+      "userId": "usr_asset_ops_nam",
+      "principalType": "INTERNAL_OPS",
+      "orgId": "ORG_BANK_OPS",
+      "orgName": "Issuer Services NAM Operations",
+      "entitlementVersion": "2026-12-12T18:30:00Z",
+      "evaluatedAt": "2026-12-13T12:00:00Z",
+      "expiresAt": "2027-12-31T23:59:59Z",
+      "grants": [
+        {
+          "roles": ["ASSET_SERVICING_CHECKER"],
+          "capabilities": [
+            "ASSET_SERVICING_LIFECYCLE",
+            "SSI_MAINTENANCE",
+            "PAYMENT_INITIATION",
+            "KYC_SCREENING"
+          ],
+          "actions": ["READ", "CREATE", "UPDATE", "APPROVE", "EXPORT"],
+          "products": ["BOND_CORP_HIGH_GRADE", "SYNDICATED_LOAN", "DELAYED_DRAW_TL"],
+          "regions": ["NAM"],
+          "scopes": [
+            {
+              "scopeType": "GLOBAL",
+              "scopeIds": ["*"],
+              "validUntil": "2027-12-31T23:59:59Z"
+            }
+          ],
+          "constraints": {
+            "requireContextDbVerification": false,
+            "makerCheckerGroup": "ASSET_CHECKER_NAM"
+          }
+        }
+      ],
+      "globalAttributes": {
+        "soDExempt": false,
+        "mfaVerified": true
+      }
+    }
+  }
+}

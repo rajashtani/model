@@ -1,0 +1,47 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/v1/entitlements/usr_ext_78421"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "schemaVersion": "1.0",
+      "userId": "usr_ext_78421",
+      "principalType": "EXTERNAL_COUNSEL",
+      "orgId": "ORG_LAW_402",
+      "orgName": "Sterling & Co LLP",
+      "entitlementVersion": "2026-12-12T18:30:00Z",
+      "evaluatedAt": "2026-12-12T19:27:00Z",
+      "expiresAt": "2027-06-12T19:27:00Z",
+      "grants": [
+        {
+          "roles": ["EXT_DEAL_COUNSEL"],
+          "capabilities": ["DEAL_NEGOTIATION_PORTAL", "DEAL_DOCUMENTS"],
+          "actions": ["READ", "CREATE", "UPDATE"],
+          "products": ["DELAYED_DRAW_TL", "ESCROW_MA", "BOND_CORP_HIGH_GRADE"],
+          "regions": ["NAM", "EMEA"],
+          "scopes": [
+            {
+              "scopeType": "DEAL",
+              "scopeIds": ["DEAL_10045", "DEAL_10089"],
+              "validUntil": "2027-06-12T19:27:00Z"
+            }
+          ],
+          "constraints": {
+            "requireContextDbVerification": true,
+            "makerCheckerGroup": null
+          }
+        }
+      ],
+      "globalAttributes": {
+        "soDExempt": false,
+        "mfaVerified": true
+      }
+    }
+  }
+}

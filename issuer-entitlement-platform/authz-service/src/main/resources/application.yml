@@ -1,0 +1,47 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: authz-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/entitlement_db}
+    username: ${DB_USERNAME:entitlement}
+    password: ${DB_PASSWORD:entitlement}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${JWT_ISSUER_URI:http://localhost:9000/realms/issuer}
+
+entitlement:
+  eems:
+    base-url: ${EEMS_BASE_URL:http://localhost:8089}
+    cache-ttl-seconds: 60
+    timeout-ms: 2000
+  opa:
+    base-url: ${OPA_BASE_URL:http://localhost:8181}
+    policy-path: /v1/data/issuer/authz/allow
+    timeout-ms: 1000
+  context-db:
+    enabled: ${CONTEXT_DB_ENABLED:true}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

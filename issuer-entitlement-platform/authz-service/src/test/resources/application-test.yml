@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:entitlement_test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  liquibase:
+    enabled: false
+
+entitlement:
+  context-db:
+    enabled: true
+  local:
+    default-mock-user: usr_ops_admin
+    cors-allowed-origins:
+      - http://localhost:5173

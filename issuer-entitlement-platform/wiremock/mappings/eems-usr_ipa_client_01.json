@@ -1,0 +1,47 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/v1/entitlements/usr_ipa_client_01"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "schemaVersion": "1.0",
+      "userId": "usr_ipa_client_01",
+      "principalType": "EXTERNAL_IPA_CLIENT",
+      "orgId": "ORG_DEALER_901",
+      "orgName": "Apex Global Dealers Ltd",
+      "entitlementVersion": "2026-12-12T18:30:00Z",
+      "evaluatedAt": "2026-12-13T12:00:00Z",
+      "expiresAt": "2027-06-13T12:00:00Z",
+      "grants": [
+        {
+          "roles": ["IPA_DEALER_VIEWER"],
+          "capabilities": ["IPA_PORTAL", "IPA_TRANSACTION_REPORTS", "IPA_ALLOCATIONS"],
+          "actions": ["READ", "EXPORT"],
+          "products": ["IPA_PIM", "IPA_EPIM"],
+          "regions": ["NAM", "EMEA"],
+          "scopes": [
+            {
+              "scopeType": "PROGRAM",
+              "scopeIds": ["PIM_2026_01", "EPIM_2026_02"],
+              "validUntil": "2027-06-13T12:00:00Z"
+            }
+          ],
+          "constraints": {
+            "requireContextDbVerification": true,
+            "makerCheckerGroup": null
+          }
+        }
+      ],
+      "globalAttributes": {
+        "soDExempt": false,
+        "mfaVerified": true
+      }
+    }
+  }
+}

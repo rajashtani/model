@@ -1,0 +1,78 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/v1/entitlements/usr_ops_admin"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "schemaVersion": "1.0",
+      "userId": "usr_ops_admin",
+      "principalType": "INTERNAL_OPS",
+      "orgId": "ORG_BANK_OPS",
+      "orgName": "Issuer Services Global Operations",
+      "entitlementVersion": "2026-12-12T18:30:00Z",
+      "evaluatedAt": "2026-12-13T12:00:00Z",
+      "expiresAt": "2027-12-31T23:59:59Z",
+      "grants": [
+        {
+          "roles": ["ISSUER_OPS_ADMIN"],
+          "capabilities": [
+            "DEAL_ORIGINATION",
+            "DEAL_NEGOTIATION_PORTAL",
+            "DEAL_DOCUMENTS",
+            "KYC_SCREENING",
+            "ACCOUNT_SETUP",
+            "ASSET_SERVICING_LIFECYCLE",
+            "SSI_MAINTENANCE",
+            "PAYMENT_INITIATION",
+            "IPA_PORTAL",
+            "IPA_TRANSACTION_REPORTS",
+            "IPA_ALLOCATIONS",
+            "CONTEXT_ADMIN"
+          ],
+          "actions": ["READ", "CREATE", "UPDATE", "DELETE", "APPROVE", "EXPORT"],
+          "products": [
+            "BOND_CORP_HIGH_GRADE",
+            "BOND_HIGH_YIELD",
+            "MTN_PROGRAM",
+            "CP_CD_PROGRAM",
+            "PRIVATE_PLACEMENT",
+            "CONVERTIBLE_EXCHANGEABLE",
+            "IPA_PIM",
+            "IPA_EPIM",
+            "SYNDICATED_LOAN",
+            "DELAYED_DRAW_TL",
+            "BILATERAL_CLUB_LOAN",
+            "CLO_CDO",
+            "ABS_MBS",
+            "REPACK_SPV",
+            "ESCROW_MA",
+            "ESCROW_COMMERCIAL",
+            "COLLATERAL_SECURITY_AGENT"
+          ],
+          "regions": ["NAM", "EMEA"],
+          "scopes": [
+            {
+              "scopeType": "GLOBAL",
+              "scopeIds": ["*"],
+              "validUntil": "2027-12-31T23:59:59Z"
+            }
+          ],
+          "constraints": {
+            "requireContextDbVerification": false,
+            "makerCheckerGroup": "OPS_CHECKER_NAM"
+          }
+        }
+      ],
+      "globalAttributes": {
+        "soDExempt": false,
+        "mfaVerified": true
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ""
+
+entitlement:
+  eems:
+    base-url: http://localhost:8089
+    cache-ttl-seconds: 60
+  opa:
+    base-url: http://localhost:8181
+  context-db:
+    enabled: true
+  local:
+    default-mock-user: usr_ops_admin
+    cors-allowed-origins:
+      - http://localhost:5173

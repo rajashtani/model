@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: issuer-authz-postgres
+    environment:
+      POSTGRES_DB: entitlement_db
+      POSTGRES_USER: entitlement
+      POSTGRES_PASSWORD: entitlement
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U entitlement -d entitlement_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  opa:
+    image: openpolicyagent/opa:latest
+    container_name: issuer-authz-opa
+    command:
+      - "run"
+      - "--server"
+      - "--addr"
+      - ":8181"
+      - "/policies"
+    ports:
+      - "8181:8181"
+    volumes:
+      - ./opa-policies/policies:/policies:ro
+
+  wiremock-eems:
+    image: wiremock/wiremock:latest
+    container_name: issuer-authz-eems-stub
+    command:
+      - "--global-response-templating"
+      - "--verbose"
+    ports:
+      - "8089:8080"
+    volumes:
+      - ./wiremock/mappings:/home/wiremock/mappings:ro
+      - ./wiremock/__files:/home/wiremock/__files:ro
